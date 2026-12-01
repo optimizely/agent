@@ -5,7 +5,7 @@ The project lives on app.optimzely.com and is maintained by the Feature Experime
 
 First, do everything from the agent's root directory.
 
-Python version 3.7 or greater is required.
+Python 3.10 or greater is required (CI uses 3.12).
 It is recommended to set up a python virtual environment.  
 Activate virtual environment.  
 Install requirements `pip install -r tests/acceptance/requirements.txt`
