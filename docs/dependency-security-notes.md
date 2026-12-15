@@ -11,10 +11,10 @@ Reviewed against the repository's Apache-2.0 license.
 
 ## Reputation: low-reputation dependencies (accepted)
 
-All five flagged modules are **indirect** dependencies. They are not imported
-directly by Agent code; each is pulled in by a well-maintained, widely used
-direct dependency. They cannot be replaced without replacing their parent, and
-no better-maintained drop-in exists. We accept them.
+All flagged modules below are **indirect** or **test-only** dependencies. None
+are imported directly by production Agent code; each is pulled in by a
+well-maintained, widely used parent dependency (or used solely in unit tests).
+We accept them.
 
 | Module | Pulled in by | Used for |
 | --- | --- | --- |
@@ -22,16 +22,16 @@ no better-maintained drop-in exists. We accept them.
 | `github.com/lestrrat-go/option` | `github.com/lestrrat-go/jwx/v2/jwk` | JWT/JWK verification (`pkg/middleware` auth) |
 | `github.com/lestrrat-go/iter` | `github.com/lestrrat-go/jwx/v2/jwk` | JWT/JWK verification (`pkg/middleware` auth) |
 | `github.com/VividCortex/gohistogram` | `github.com/go-kit/kit/metrics` | expvar/generic metrics (`pkg/metrics`) |
-| `github.com/matttproud/golang_protobuf_extensions/v2` | `github.com/prometheus/client_golang` | Prometheus metrics (`pkg/metrics`) |
+| `github.com/dgryski/go-rendezvous` | `github.com/go-redis/redis/v8` | Redis client hashing (`pkg/syncer`) |
+| `github.com/modern-go/concurrent` | `github.com/optimizely/go-sdk/v2` (`json-iterator/go`) | JSON serialization in Go SDK (`pkg/optimizely`) |
+| `github.com/go-redis/redismock/v8` | direct (test-only) | Unit tests only (`pkg/syncer/pubsub/*_test.go`; not in production binary) |
 
 Notes:
 
 - The `lestrrat-go/*` helpers are maintained as part of the `jwx` project, which
   is the JWT library this service depends on for request authentication.
-- `matttproud/golang_protobuf_extensions/v2` was mis-listed as `mattproud`
-  (single `t`) in the Arnica list view; the real module name has three `t`s. It
-  is an implementation detail of the Prometheus client and is only reachable
-  through it.
+- `github.com/go-redis/redismock/v8` is only imported by `*_test.go` files and
+  is never compiled into the released Agent binary.
 
 ## License: MPL-2.0 dependencies (accepted)
 
@@ -43,7 +43,6 @@ compatible with this Apache-2.0 project. We accept them.
 
 | Dependency | Scope | Pulled in by |
 | --- | --- | --- |
-| `github.com/hashicorp/hcl@v1.0.0` | Go, indirect | `github.com/spf13/viper` (config parsing) |
 | `github.com/hashicorp/go-multierror@v1.1.1` | Go, indirect | `github.com/optimizely/go-sdk/v2` client |
 | `github.com/hashicorp/errwrap@v1.1.0` | Go, indirect | `github.com/hashicorp/go-multierror` |
 | `certifi` | Python, `examples/requirements.txt` | example SSE client script only |
