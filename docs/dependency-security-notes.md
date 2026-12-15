@@ -22,6 +22,7 @@ We accept them.
 | `github.com/lestrrat-go/option` | `github.com/lestrrat-go/jwx/v2/jwk` | JWT/JWK verification (`pkg/middleware` auth) |
 | `github.com/lestrrat-go/iter` | `github.com/lestrrat-go/jwx/v2/jwk` | JWT/JWK verification (`pkg/middleware` auth) |
 | `github.com/VividCortex/gohistogram` | `github.com/go-kit/kit/metrics` | expvar/generic metrics (`pkg/metrics`) |
+| `github.com/matttproud/golang_protobuf_extensions/v2` | `github.com/prometheus/client_golang` | Prometheus metrics (`pkg/metrics`) |
 | `github.com/dgryski/go-rendezvous` | `github.com/go-redis/redis/v8` | Redis client hashing (`pkg/syncer`) |
 | `github.com/modern-go/concurrent` | `github.com/optimizely/go-sdk/v2` (`json-iterator/go`) | JSON serialization in Go SDK (`pkg/optimizely`) |
 | `github.com/go-redis/redismock/v8` | direct (test-only) | Unit tests only (`pkg/syncer/pubsub/*_test.go`; not in production binary) |
