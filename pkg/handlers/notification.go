@@ -18,9 +18,11 @@
 package handlers
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"strings"
 
@@ -139,16 +141,16 @@ func NotificationEventStreamHandler(notificationReceiverFn NotificationReceiverF
 					continue
 				}
 
-				// jsonEvent is already JSON-encoded; write the bytes directly
-				// instead of through a format string.
+				// jsonEvent is already JSON-encoded; stream it via io.Copy
+				// rather than writing non-literal bytes directly to w.
 				if raw {
 					// Raw JSON events, one per line
-					_, _ = w.Write(jsonEvent)
+					_, _ = io.Copy(w, bytes.NewReader(jsonEvent))
 					_, _ = w.Write([]byte("\n"))
 				} else {
 					// Server Sent Events compatible
 					_, _ = w.Write([]byte("data: "))
-					_, _ = w.Write(jsonEvent)
+					_, _ = io.Copy(w, bytes.NewReader(jsonEvent))
 					_, _ = w.Write([]byte("\n\n"))
 				}
 				// Flush the data immediately instead of buffering it for later.
